@@ -4,13 +4,13 @@ A 'span' is a series of Kafka messages that are related to each other from an us
 
 Here is where kmspan comes to rescue.
 
-span BEGIN - an event that signifies the time right before the first message of a span is being processed,
+*span BEGIN - an event that signifies the time right before the first message of a span is being processed,
 
-span END - an event that signifies the time right after the last message of a span is being processed,
+*span END - an event that signifies the time right after the last message of a span is being processed,
 
-span boundary - the BEGIN and/or the END events of a span,
+*span boundary - the BEGIN and/or the END events of a span,
 
-span interval - the elapse of time bounded by the START and END events of a span.
+*span interval - the elapse of time bounded by the START and END events of a span.
 
 However, in many cases, only producers knowing the boundary of a span is not enough. It makes more sense for Kafka consumers to know the boundary of the span, as consumers are typically the role that performs business operations for received messages: for example, consumers process each message which includes do some calculation on the message and persist the results into a backend storage. If consumers can detect the BEING/END of a span, preferably even the boundaries of different spans in ordered fashion, consumers can do more useful things, for example, consumers can raise 'a span is completed' event for each span, in the order of their completion (remember, the completion is more than 'the last message is sent to Kafka', it is, 'the last message has been processed(calculation on it is done and results are persisted)').
 
