@@ -1,4 +1,4 @@
-Design considerations.
+Internals of kmspan
 
 How does producer signify the BEGIN and END of a span?
 
