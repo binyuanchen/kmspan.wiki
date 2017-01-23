@@ -12,7 +12,7 @@ Here are some basic terminologies that kmspan uses:
     span interval - the elapse of time bounded by the START and END events of a span,
     span user messages - messages that belong to a span, excluding the span BEGIN and span END.
 
-Typically the processing (user-specific, business-driven) of the messages is done by Kafka consumers, kmspan makes effort so producers and consumers can collaborate and provides the span boundary on the consumer side.
+Typically the processing (user-specific, business-driven) of the messages is done by Kafka consumers, kmspan helps to generate span boundary on the consumer.
 
 
 
