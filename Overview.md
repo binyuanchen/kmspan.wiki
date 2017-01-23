@@ -9,7 +9,8 @@ Here are some basic terminologies that kmspan uses:
     span END - an event that signifies the time right after the last message of a span is processed,
     span boundary - the BEGIN and/or the END events of a span,
     span interval - the elapse of time bounded by the START and END events of a span,
-    span user messages - messages that belong to a span, excluding the span BEGIN and span END.
+    span user messages - messages that belong to a span, excluding the span BEGIN and span END,
+    span messages - please see here for difference between span messages and span events.
 
 Typically the processing (user-specific, business-driven) of the messages is done by Kafka consumers, kmspan helps to generate span boundary on the consumer.
 
