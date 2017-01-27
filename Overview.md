@@ -1,8 +1,8 @@
 
 Kafka topic partitions greatly help in parallelizing messages/events transferring, and it becomes widely adopted in applications where realtime or near-realtime processing on messages/events is desired. It is not meant to server all messaging use cases, of course. Recently I was looking at these cases below,
-*1. a stream of messages can be partitioned to a number of sub-streams of messages, different sub-streams can be processed on consumers independently, 
-*2. a stream of messages are expected to be processed on consumers in a certain order, possibly determined by producer,
-*3. a series of messages are related and you want to know when when the processing of all such messages are done on the consumer.
+*  1. a stream of messages can be partitioned to a number of sub-streams of messages, different sub-streams can be processed on consumers independently, 
+*  2. a stream of messages are expected to be processed on consumers in a certain order, possibly determined by producer,
+*  3. a series of messages are related and you want to know when when the processing of all such messages are done on the consumer.
 
 Case 1 is a common use case for Kafka.
 
