@@ -8,13 +8,13 @@ Case 1 is a common use case for Kafka.
 
 For case 2, it is trivially achievable using Kafka, for example, by limiting to a single producer, a single topic, a single partition and a single consumer. Other non-trivial approaches exist too, but I feel in general case 2 is not for Kafka.
 
-What puzzles me a bit recently is: _is case 3 for Kafka or not?_ Let's investigate this more with an example.
+What puzzles me a bit recently is: **is case 3 for Kafka or not?** Let's investigate this more with an example.
 
 Suppose you have a bunch of files, you write some code that works with a Kafka producer to read each line of each file, convert it into a message, send it to Kafka broker. Then you have some code that works with some Kafka consumers to poll the messages from broker, do some calculation on each message, and persist some result to a backend data store. Case 3 is asking: when are the 'processing' of all 'related' messages done?
 
 The '**related**' and '**processing**' are user specific. For example, you may decide that all messages from one file are 'related', and a message is 'processed' after the calculation on this message is completed and result has been persisted to a backend data store. Another person may think all messages from all files under the same folder are 'related'.
 
-Looking at above example, case 3 has the flavor of both case 1 and case2: _messages can be partitioned and processed independently on consumers, but some sort of processing events are desired: when all messages from a file is processed, or, when all messages from all files under a folder are processed, the user wants to be notified, either in the order of events occurrence or not._
+Looking at above example, case 3 has the flavor of both case 1 and case2: **messages can be partitioned and processed independently on consumers, but some sort of processing events are desired: when all messages from a file is processed, or, when all messages from all files under a folder are processed, the user wants to be notified, either in the order of events occurrence or not.**
 
 In an effort to solve case 3 with Kafka, I create this project: kmspan.
 
