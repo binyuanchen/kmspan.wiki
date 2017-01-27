@@ -14,15 +14,11 @@ Suppose you have a bunch of files, you write some code that works with a Kafka p
 
 The 'related' and 'processing' are user specific. For example, you may decide that all messages from one file are 'related', and a message is 'processed' after the calculation on this message is completed and result has been persisted to a backend data store. Another person may think all messages from all files under the same folder are 'related'.
 
-Looking at these examples, case 3 has the flavor of both case 1 and case2: messages can be partitioned and processed independently on consumers, but some sort of processing events is desired: when a file is processed, or, when all files under a folder are processed, the user wants to be notified, either in the order of events occurrence or not. 
+Looking at these examples, case 3 has the flavor of both case 1 and case2: messages can be partitioned and processed independently on consumers, but some sort of processing events are desired: when a file is processed, or, when all files under a folder are processed, the user wants to be notified, either in the order of events occurrence or not. 
 
+In an effort to solve case 3 with Kafka, I create this project: kmspan.
 
-
-
-
-
-Case 2 puzzles me a bit at first look, regarding whether it is a use case for Kafka.
-
+Kmspan stands for "Kafka messages span".
 
 A 'span' is a series of messages that are related from an user's point of view. For example, when a user writes some code to read a file and transform each line of the file to a Kafka message and send them to Kafka, all messages in this file can be considered in the same span. Or the user may consider all messages transformed for all lines in several files to be in the same span, the definition of span is driven by business asks. At times, we may wonder, when is the end of a span? Naturally, Kafka producer is the role that knows the first message and the last message in the span. But knowing this usually does not help, as the question before usually means how to find out when the last message is processed. The 'process' here means user-specific/business-driven operations on the message such as doing calculation on the message and persisting results.
 
