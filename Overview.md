@@ -14,9 +14,7 @@ Suppose you have a bunch of files, you write some code that works with a Kafka p
 
 The 'related' and 'processing' are user specific. For example, you may decide that all messages from one file are 'related', and a message is 'processed' after the calculation on this message is completed and result has been persisted to a backend data store. Another person may think all messages from all files under the same folder are 'related'.
 
-Looking at these examples, case 3 has the flavor of both case 1 and case2:
--- aa
--- bb
+Looking at these examples, case 3 has the flavor of both case 1 and case2: messages can be partitioned and processed independently on consumers, but some sort of processing events is desired: when a file is processed, or, when all files under a folder are processed, the user wants to be notified, either in the order of events occurrence or not. 
 
 
 
