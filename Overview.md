@@ -1,7 +1,27 @@
 
-Kafka topic partitions greatly help in parallelizing messages/events transferring, and it becomes widely adopted in applications where realtime or near-realtime processing on messages/events is desired. This means sacrifices too, in some cases. For example, 
-* 1. if a stream of messages are expected to be processed on consumers in a certain order, possibly determined by producer,
-* 2. if a series of messages are related and you want to know when when the processing of all such messages are done on the consumer.
+Kafka topic partitions greatly help in parallelizing messages/events transferring, and it becomes widely adopted in applications where realtime or near-realtime processing on messages/events is desired. It is not meant to server all messaging use cases, of course. Recently I was looking at these cases below,
+*1. a stream of messages can be partitioned to a number of sub-streams of messages, different sub-streams can be processed on consumers independently, 
+*2. a stream of messages are expected to be processed on consumers in a certain order, possibly determined by producer,
+*3. a series of messages are related and you want to know when when the processing of all such messages are done on the consumer.
+
+Case 1 is a common use case for Kafka.
+
+For case 2, it is trivially achievable using Kafka, for example, by limiting to a single producer, a single topic, a single partition and a single consumer. Other non-trivial approaches exist too, but I feel in general case 2 is not for Kafka.
+
+What puzzles me a bit recently is: is case 3 for Kafka or not? Before going into that, let's first explain this case a bit more with an example.
+
+Suppose you write some code that works with a Kafka producer to read each line of a file, convert it into a message, send it to Kafka broker. Then you have some other code that works with some Kafka consumers to poll the messages from broker, do some calculation on each message, and persist some result to a backend data store. 
+
+You, the user, may decide that all messages from this file are 'related', and may defines a message is 'processed' after the calculation on this message is completed and result has been persisted to a backend data store.
+
+Another person may be doing similar things, except that he/she is doing this for multiple files scattered in multiple folders. For him/her, all messages from all files under a folder are 'related'. 
+
+
+
+
+
+
+Case 2 puzzles me a bit at first look, regarding whether it is a use case for Kafka.
 
 
 A 'span' is a series of messages that are related from an user's point of view. For example, when a user writes some code to read a file and transform each line of the file to a Kafka message and send them to Kafka, all messages in this file can be considered in the same span. Or the user may consider all messages transformed for all lines in several files to be in the same span, the definition of span is driven by business asks. At times, we may wonder, when is the end of a span? Naturally, Kafka producer is the role that knows the first message and the last message in the span. But knowing this usually does not help, as the question before usually means how to find out when the last message is processed. The 'process' here means user-specific/business-driven operations on the message such as doing calculation on the message and persisting results.
