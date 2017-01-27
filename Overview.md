@@ -14,7 +14,9 @@ Suppose you have a bunch of files, you write some code that works with a Kafka p
 
 The 'related' and 'processing' are user specific. For example, you may decide that all messages from one file are 'related', and a message is 'processed' after the calculation on this message is completed and result has been persisted to a backend data store. Another person may think all messages from all files under the same folder are 'related'.
 
-Looking at this example (or two examples), I feel immediately case 3 is somewhere in between case 1 and case 2.  
+Looking at these examples, case 3 has the flavor of both case 1 and case2:
+-- aa
+-- bb
 
 
 
